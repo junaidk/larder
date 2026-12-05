@@ -11,6 +11,7 @@ import { buildMarkdown } from '@/lib/view/build'
 import type { Recipe, RecipeRef } from '@/lib/recipe/types'
 import { saveRecipeAction } from '@/app/actions'
 import { EditorPreview } from '@/components/EditorPreview'
+import { Select } from '@/components/Select'
 import {
   ingredientReadout,
   isMethodHeading,
@@ -100,29 +101,28 @@ export function RecipeEditor({
     router.refresh()
   }
 
-  const field = 'mt-1 block w-full rounded border border-line-strong bg-surface px-3 py-2'
+  const field = 'field mt-1 block w-full px-3 py-2'
 
   return (
     <div className="mx-auto max-w-6xl p-4 sm:p-6">
       <div className="mb-4 flex items-center justify-between">
-        <h1 className="text-xl font-semibold">{recipe ? 'Edit recipe' : 'New recipe'}</h1>
+        <h1 className="display text-3xl">{recipe ? 'Edit recipe' : 'New recipe'}</h1>
         <div className="flex items-center gap-3">
-          <div className="flex rounded bg-raised p-1 lg:hidden">
+          <div className="seg lg:hidden">
             {(['form', 'preview'] as const).map((value) => (
               <button
                 key={value}
                 type="button"
                 onClick={() => setPane(value)}
                 aria-pressed={pane === value}
-                className={`rounded px-3 py-1 text-sm ${pane === value ? 'bg-surface shadow' : ''}`}
-              >
+                              >
                 {value === 'form' ? 'Form' : 'Preview'}
               </button>
             ))}
           </div>
           <Link
             href={recipe ? `/r/${recipe.group}/${recipe.slug}` : '/'}
-            className="rounded px-3 py-2 text-sm text-ink-soft hover:text-ink"
+            className="btn"
           >
             Cancel
           </Link>
@@ -130,14 +130,14 @@ export function RecipeEditor({
             type="button"
             onClick={save}
             disabled={busy}
-            className="rounded bg-invert-surface px-4 py-2 text-sm text-invert-ink disabled:opacity-50"
+            className="btn btn-primary"
           >
             {busy ? 'Saving…' : 'Save recipe'}
           </button>
         </div>
       </div>
 
-      {error && <p role="alert" className="mb-4 rounded bg-danger-surface px-3 py-2 text-sm text-danger">{error}</p>}
+      {error && <p role="alert" className="mb-4 rounded border-2 border-danger bg-danger-surface px-3 py-2 text-sm font-semibold text-danger">{error}</p>}
 
       <div className="grid gap-6 lg:grid-cols-2">
         <section className={`space-y-5 ${pane === 'form' ? '' : 'hidden'} lg:block`}>
@@ -146,16 +146,18 @@ export function RecipeEditor({
           </label>
 
           <div className="text-sm">
-            <label htmlFor="recipe-group" className="block">Group</label>
-            <select
+            <span id="recipe-group-label" className="block">Group</span>
+            <Select
               id="recipe-group"
+              labelledBy="recipe-group-label"
               value={choice}
-              onChange={(e) => setChoice(e.target.value)}
-              className={field}
-            >
-              {groupOptions.map((g) => <option key={g} value={g}>{g}</option>)}
-              <option value={NEW_GROUP}>New group…</option>
-            </select>
+              onChange={setChoice}
+              className="mt-1"
+              options={[
+                ...groupOptions.map((g) => ({ value: g, label: g })),
+                { value: NEW_GROUP, label: 'New group…' },
+              ]}
+            />
           </div>
 
           {choice === NEW_GROUP && (
@@ -203,7 +205,7 @@ export function RecipeEditor({
 
           <fieldset>
             <div className="flex items-baseline justify-between">
-              <legend className="text-sm font-medium">Ingredients</legend>
+              <legend className="text-sm font-semibold">Ingredients</legend>
               <span className="text-xs text-ink-muted tabular-nums">{ingredientCount}</span>
             </div>
             <p className="mt-1 mb-2 text-xs text-ink-muted">
@@ -221,8 +223,8 @@ export function RecipeEditor({
             />
 
             {readout.attention.length > 0 && (
-              <div className="mt-2 rounded-r border border-line border-l-2 border-l-accent bg-surface px-4 py-3">
-                <p className="mb-2 font-sans text-xs font-medium tracking-wide text-ink-faint uppercase">
+              <div className="mt-2 rounded border-2 border-line-strong border-l-8 border-l-accent bg-surface px-4 py-3">
+                <p className="label mb-2">
                   Kept exactly as written — these will not scale
                 </p>
                 <ul>
@@ -245,7 +247,7 @@ export function RecipeEditor({
 
           <fieldset>
             <div className="flex items-baseline justify-between">
-              <legend className="text-sm font-medium">Method</legend>
+              <legend className="text-sm font-semibold">Method</legend>
               <span className="text-xs text-ink-muted tabular-nums">{methodCount}</span>
             </div>
             <p className="mt-1 mb-2 text-xs text-ink-muted">
@@ -272,16 +274,13 @@ export function RecipeEditor({
         <section className={`${pane === 'preview' ? '' : 'hidden'} lg:block`}>
           <div className="sticky top-4">
             <div className="mb-2 flex items-center justify-between">
-              <div className="flex rounded bg-raised p-1">
+              <div className="seg">
                 {(['recipe', 'file'] as const).map((value) => (
                   <button
                     key={value}
                     type="button"
                     onClick={() => setPreview(value)}
                     aria-pressed={preview === value}
-                    className={`rounded px-3 py-1 text-sm ${
-                      preview === value ? 'bg-surface shadow' : 'text-ink-soft'
-                    }`}
                   >
                     {value === 'recipe' ? 'Recipe' : 'File'}
                   </button>
@@ -295,7 +294,7 @@ export function RecipeEditor({
             </div>
 
             {preview === 'recipe' ? (
-              <div className="max-h-[70vh] overflow-auto rounded border border-line bg-surface p-5">
+              <div className="card max-h-[70vh] overflow-auto p-5">
                 <EditorPreview
                   title={state.title}
                   ingredientLines={state.ingredientLines}
@@ -304,7 +303,7 @@ export function RecipeEditor({
                 />
               </div>
             ) : (
-              <pre className="max-h-[70vh] overflow-auto rounded border border-line bg-surface p-4 text-xs leading-relaxed">
+              <pre className="card max-h-[70vh] overflow-auto p-4 font-mono text-xs leading-relaxed">
                 {markdown}
               </pre>
             )}

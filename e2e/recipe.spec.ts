@@ -1,9 +1,15 @@
-import { test, expect } from '@playwright/test'
+import { test, expect, type Page } from '@playwright/test'
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 
 const DIR = join(process.cwd(), 'e2e/.recipes')
 const FILE = join(DIR, 'breads', 'test-loaf.md')
+
+/** Open the group dropdown and click one of its options. */
+async function chooseGroup(page: Page, option: string) {
+  await page.getByRole('combobox', { name: 'Group', exact: true }).click()
+  await page.getByRole('option', { name: option, exact: true }).click()
+}
 
 test.beforeAll(() => {
   rmSync(DIR, { recursive: true, force: true })
@@ -129,7 +135,7 @@ test('changing the group moves the file and the URL', async ({ page }) => {
   const before = readFileSync(FILE, 'utf8')
 
   await page.goto('/r/breads/test-loaf/edit')
-  await page.getByLabel('Group', { exact: true }).selectOption('__new__')
+  await chooseGroup(page, 'New group…')
   await page.getByLabel('New group').fill('mains')
   await page.getByRole('button', { name: 'Save recipe' }).click()
 
@@ -176,7 +182,7 @@ test('the theme opens dark, switches, and holds the choice', async ({ page }) =>
 test('a method section heading survives a round trip through the editor', async ({ page }) => {
   await page.goto('/new')
   await page.getByLabel('Title').fill('Sectioned')
-  await page.getByLabel('Group', { exact: true }).selectOption('breads')
+  await chooseGroup(page, 'breads')
   await page.getByLabel('Ingredients').fill('500 g flour')
   await page
     .getByLabel('Method')
@@ -280,16 +286,16 @@ test('editing an entry changes that entry only', async ({ page }) => {
 
 test('the group field is a dropdown that can also make a new group', async ({ page }) => {
   await page.goto('/r/mains/test-loaf/edit')
-  await expect(page.getByLabel('Group', { exact: true })).toHaveValue('mains')
+  await expect(page.getByRole('combobox', { name: 'Group', exact: true })).toHaveText('mains')
 
   // Pick a group that already exists.
-  await page.getByLabel('Group', { exact: true }).selectOption('breads')
+  await chooseGroup(page, 'breads')
   await page.getByRole('button', { name: 'Save recipe' }).click()
   await expect(page).toHaveURL(/\/r\/breads\/test-loaf$/)
 
   // Make a group that does not exist yet.
   await page.goto('/r/breads/test-loaf/edit')
-  await page.getByLabel('Group', { exact: true }).selectOption('__new__')
+  await chooseGroup(page, 'New group…')
   await page.getByLabel('New group').fill('suppers')
   await page.getByRole('button', { name: 'Save recipe' }).click()
   await expect(page).toHaveURL(/\/r\/suppers\/test-loaf$/)

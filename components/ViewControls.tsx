@@ -66,7 +66,8 @@ export function ViewControls({
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap items-center gap-2">
-        <span className="text-sm text-ink-muted">Units</span>
+        <span className="label">Units</span>
+        <div className="seg">
         {(['metric', 'imperial'] as const).map((value) => (
           <button
             key={value}
@@ -76,15 +77,13 @@ export function ViewControls({
               set({ units: value })
             }}
             aria-pressed={units === value}
-            className={`rounded px-3 py-1 text-sm ${
-              units === value ? 'bg-invert-surface text-invert-ink' : 'bg-raised text-ink-soft'
-            }`}
           >
             {value === 'metric' ? 'Metric' : 'Imperial'}
           </button>
         ))}
+        </div>
 
-        <span className="ml-4 text-sm text-ink-muted">Scale</span>
+        <span className="label ml-4">Scale</span>
         <input
           type="text"
           inputMode="decimal"
@@ -93,7 +92,7 @@ export function ViewControls({
           placeholder="1"
           value={factorText}
           onChange={(e) => handleFactorChange(e.target.value)}
-          className="w-24 rounded border border-line-strong px-2 py-1 text-sm"
+          className="field w-24 px-2 py-1 text-sm"
         />
         <datalist id="scale-presets">
           <option value="1/2" />
@@ -102,17 +101,14 @@ export function ViewControls({
         </datalist>
 
         {/* Only a wide screen has room for two columns. */}
-        <span className="ml-4 hidden text-sm text-ink-muted lg:inline">Layout</span>
-        <div className="hidden rounded bg-raised p-1 lg:flex">
+        <span className="label ml-4 hidden lg:inline">Layout</span>
+        <div className="seg hidden lg:flex">
           {([['two', 'Two columns'], ['one', 'One column']] as const).map(([value, label]) => (
             <button
               key={value}
               type="button"
               onClick={() => onColumns(value)}
               aria-pressed={columns === value}
-              className={`rounded px-3 py-1 text-sm ${
-                columns === value ? 'bg-surface shadow' : 'text-ink-soft'
-              }`}
             >
               {label}
             </button>
@@ -126,7 +122,7 @@ export function ViewControls({
               try { localStorage.removeItem(STORAGE_KEY) } catch { /* private mode */ }
               set({ units: null, scale: null, serves: null })
             }}
-            className="ml-2 rounded px-3 py-1 text-sm text-ink-muted underline hover:text-ink"
+            className="btn btn-sm ml-2"
           >
             Reset
           </button>

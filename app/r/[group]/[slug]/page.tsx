@@ -55,15 +55,15 @@ export default async function RecipePage({ params, searchParams }: Props) {
   return (
     <main className="mx-auto max-w-5xl p-6 sm:p-8">
       <nav className="no-print mb-8 flex items-center justify-between font-sans text-sm">
-        <Link href="/" className="text-ink-muted hover:underline">All recipes</Link>
-        <span className="flex items-center gap-4">
-          <Link href={`/r/${group}/${slug}/edit`} className="text-ink-muted hover:underline">Edit</Link>
+        <Link href="/" className="btn btn-sm">← All recipes</Link>
+        <span className="flex items-center gap-3">
+          <Link href={`/r/${group}/${slug}/edit`} className="btn btn-sm">Edit</Link>
           <DeleteRecipe recipe={{ group, slug }} />
         </span>
       </nav>
 
       <header className="max-w-2xl">
-        <h1 className="font-serif text-4xl leading-tight font-semibold tracking-tight text-ink">
+        <h1 className="display text-4xl text-ink sm:text-5xl">
           {fm.title || slug}
         </h1>
 
@@ -86,7 +86,7 @@ export default async function RecipePage({ params, searchParams }: Props) {
                     href={sourceLink(fm.source)!}
                     target="_blank"
                     rel="noreferrer"
-                    className="underline decoration-line-strong underline-offset-2 hover:decoration-ink-soft"
+                    className="link"
                   >
                     {fm.source}
                   </a>
@@ -101,37 +101,40 @@ export default async function RecipePage({ params, searchParams }: Props) {
 
       <RecipeLayout
         ingredients={
-          <section className="recipe-ingredients">
-            <h2 className="mb-4 font-sans text-xs font-medium tracking-widest text-ink-faint uppercase">
-              Ingredients
-            </h2>
-            <IngredientList groups={groups} />
+          <section className="recipe-ingredients card min-w-0 p-5">
+            <div className="recipe-ingredients-list">
+              <h2 className="label mb-4">
+                Ingredients
+              </h2>
+              <IngredientList groups={groups} />
+            </div>
           </section>
         }
-        body={
+        method={
+          <section className="card min-w-0 p-5">
+            <h2 className="label mb-4">
+              Method
+            </h2>
+            <MethodSteps lead={<Markdown>{method.lead.join('\n')}</Markdown>} items={method.items} />
+          </section>
+        }
+        after={
           <div className="min-w-0">
-            <section className="lg:min-h-80">
-              <h2 className="mb-4 font-sans text-xs font-medium tracking-widest text-ink-faint uppercase">
-                Method
-              </h2>
-              <MethodSteps lead={<Markdown>{method.lead.join('\n')}</Markdown>} items={method.items} />
-            </section>
-
             {notes && (
-              <section className="mt-10">
-                <h2 className="mb-4 font-sans text-xs font-medium tracking-widest text-ink-faint uppercase">
+              <section>
+                <h2 className="label mb-4">
                   Notes
                 </h2>
                 <Markdown>{notes}</Markdown>
               </section>
             )}
 
-            <section className="no-print mt-12">
+            <section className={`no-print ${notes ? 'mt-12' : ''}`}>
               <CookLogForm recipe={ref} />
               {log.length === 0 && <p className="mt-3 font-sans text-sm text-ink-muted">No entry yet.</p>}
               <ol className="mt-4 space-y-4">
                 {log.map((entry, i) => (
-                  <li key={`${entry.date}-${i}`} className="rounded-lg border border-line bg-surface p-4">
+                  <li key={`${entry.date}-${i}`} className="card p-4">
                     <LogEntry
                       recipe={ref}
                       index={i}

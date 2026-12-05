@@ -50,7 +50,7 @@ export function ThemeToggle() {
       onClick={() => switchTo(next)}
       aria-label={`Switch to the ${next} theme`}
       title={`Switch to the ${next} theme`}
-      className="no-print flex items-center gap-1.5 rounded border border-line px-3 py-1 text-sm text-ink-soft hover:text-ink"
+      className="btn btn-sm no-print font-mono text-[11px] tracking-widest uppercase"
     >
       <ThemeIcon theme={next} />
       {themeLabel(theme)}

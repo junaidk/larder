@@ -51,23 +51,23 @@ export function CookLogEntryForm({
     <form
       onSubmit={submit}
       aria-label={label}
-      className="mt-3 space-y-4 rounded-lg border border-line bg-surface p-4"
+      className="card mt-3 space-y-4 p-4"
     >
       <div className="flex flex-wrap items-end gap-4">
         <div className="text-sm">
-          <label htmlFor="log-date" className="block">Date</label>
+          <label htmlFor="log-date" className="block font-semibold">Date</label>
           <input
             id="log-date"
             type="date"
             value={date}
             onChange={(e) => setDate(e.target.value)}
             required
-            className="mt-1 block rounded border border-line-strong px-3 py-2"
+            className="field mt-1 block px-3 py-2"
           />
         </div>
 
         <fieldset className="text-sm">
-          <legend>Rating</legend>
+          <legend className="font-semibold">Rating</legend>
           <div className="mt-1 flex items-center gap-1">
             {[1, 2, 3, 4, 5].map((n) => (
               <button
@@ -76,7 +76,7 @@ export function CookLogEntryForm({
                 onClick={() => setRating(rating === n ? 0 : n)}
                 aria-label={`${n} stars`}
                 aria-pressed={rating >= n}
-                className={`text-2xl leading-none ${rating >= n ? 'text-accent' : 'text-ink-dim'}`}
+                className={`text-2xl leading-none ${rating >= n ? 'text-star' : 'text-ink-dim'}`}
               >
                 ★
               </button>
@@ -89,14 +89,14 @@ export function CookLogEntryForm({
       </div>
 
       <div className="text-sm">
-        <label htmlFor="log-note" className="block">Note, if you have one</label>
+        <label htmlFor="log-note" className="block font-semibold">Note, if you have one</label>
         <textarea
           id="log-note"
           value={note}
           onChange={(e) => setNote(e.target.value)}
           rows={3}
           placeholder="Too salty. Next time 1 tsp, not 2."
-          className="mt-1 block w-full rounded border border-line-strong px-3 py-2"
+          className="field mt-1 block w-full px-3 py-2"
         />
       </div>
 
@@ -106,14 +106,14 @@ export function CookLogEntryForm({
         <button
           type="button"
           onClick={onCancel}
-          className="rounded px-3 py-2 text-sm text-ink-soft hover:text-ink"
+          className="btn"
         >
           Cancel
         </button>
         <button
           type="submit"
           disabled={busy}
-          className="rounded bg-invert-surface px-4 py-2 text-sm text-invert-ink disabled:opacity-50"
+          className="btn btn-primary"
         >
           {busy ? 'Saving…' : 'Save entry'}
         </button>

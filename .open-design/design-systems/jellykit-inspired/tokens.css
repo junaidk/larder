@@ -1,0 +1,149 @@
+/* JellyKit-inspired. Measured from https://jellykit.site/ (rendered page and its declared custom properties). */
+:root {
+  /* Colour: warm paper and ink */
+  --bg: #eee9df;
+  --surface: #f8f5ee;
+  --surface-warm: #e4ddd0;
+  --fg: #2b2a27;
+  --fg-2: #4a463f;
+  --muted: #4a463f;
+  --meta: #6b665c;
+  --border: #111111;
+  --border-soft: #2b2a2724;
+
+  /* Primary action: the butter-yellow button */
+  --accent: #fadd7c;
+  --accent-on: #2b2a27;
+  --accent-hover: color-mix(in oklab, var(--accent), black 8%);
+  --accent-active: color-mix(in oklab, var(--accent), black 14%);
+
+  --success: #12804a;
+  --warn: #9a6500;
+  --danger: #d4291b;
+
+  /* Type */
+  --font-display: "Inter Variable", "Helvetica Neue", Arial, system-ui, sans-serif;
+  --font-body: "Inter Variable", "Helvetica Neue", Arial, system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, "JetBrains Mono", Menlo, Consolas, monospace;
+  --text-xs: 11px;
+  --text-sm: 12px;
+  --text-base: 13px;
+  --text-lg: 13.5px;
+  --text-xl: 14px;
+  --text-2xl: 21px;
+  --text-3xl: 24px;
+  --text-4xl: 66.6px;
+  --leading-body: 1.45;
+  --leading-tight: 0.86;
+  --tracking-display: -0.055em;
+
+  /* Space and layout: a fluid dashboard beside a 248px sidebar */
+  --space-1: 8px;
+  --space-2: 10px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 40px;
+  --section-y-desktop: 40px;
+  --section-y-tablet: 32px;
+  --section-y-phone: 24px;
+  --container-max: 100%;
+  --container-gutter-desktop: 40px;
+  --container-gutter-tablet: 24px;
+  --container-gutter-phone: 16px;
+
+  /* Shape: 2px dark borders and hard offset shadows, no blur */
+  --radius-sm: 3px;
+  --radius-md: 4px;
+  --radius-lg: 10px;
+  --radius-pill: 9999px;
+  --elev-flat: none;
+  --elev-ring: 0 0 0 2px var(--border);
+  --elev-raised: 4px 4px 0 #3a3833;
+  --focus-ring: 0 0 0 3px var(--focus);
+
+  --motion-fast: 90ms;
+  --motion-base: 150ms;
+  --ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* Brand extras */
+  --border-width: 2px;
+  --shadow-color: #3a3833;
+  --shadow-sm: 2px 2px 0 var(--shadow-color);
+  --shadow: 4px 4px 0 var(--shadow-color);
+  --shadow-lg: 6px 6px 0 var(--shadow-color);
+  --shadow-xl: 8px 8px 0 var(--shadow-color);
+  /* Links: text colour with a thin yellow underline. Blue is only for focus. */
+  --link: var(--fg);
+  --link-underline: var(--accent);
+  --link-underline-width: 2px;
+  --link-underline-offset: 3px;
+  --focus: #3554f5;
+  --field: #faf7f1;
+  --head: #e4ddd0;
+  --line: #2b2a2724;
+  --row-hover: #2b2a270e;
+  --on-cat: #111111;
+  --cat-blue: #8196f5;
+  --cat-coral: #fa9387;
+  --cat-acid: #c9f07a;
+  --cat-yellow: #fadd7c;
+  --cat-lavender: #c9bcf5;
+  --cat-pink: #faaccf;
+  --cat-mint: #8be4b6;
+  --cat-orange: #fab775;
+  --cat-cyan: #7cdbe4;
+  --cat-magenta: #e788f5;
+  --cat-tan: #dcb996;
+  --cat-rose: #fa89ba;
+  --syn-key: #2f4fe0;
+  --syn-string: #17733a;
+  --syn-number: #b04a00;
+  --syn-keyword: #9b21b8;
+  --syn-comment: #77736a;
+  --syn-fn: #00707f;
+}
+
+[data-theme="dark"] {
+  --bg: #1b1b1a;
+  --surface: #232321;
+  --surface-warm: #2c2c2a;
+  --fg: #dcd8cf;
+  --fg-2: #bcb7ac;
+  --muted: #bcb7ac;
+  --meta: #99938a;
+  --border-soft: #dcd8cf29;
+  --accent: #ddc15c;
+  --accent-on: #111111;
+  --success: #5fd99a;
+  --warn: #f2c14e;
+  --danger: #ff7a6e;
+  --border: #dcd8cf;
+  --elev-raised: 4px 4px 0 #8f8a80;
+  --shadow-color: #8f8a80;
+  --focus: #8ea2ff;
+  --field: #181817;
+  --head: #2c2c2a;
+  --line: #dcd8cf29;
+  --row-hover: #dcd8cf12;
+  --cat-blue: #6177d9;
+  --cat-coral: #dd7468;
+  --cat-acid: #acd45a;
+  --cat-yellow: #ddc15c;
+  --cat-lavender: #ac9ed9;
+  --cat-pink: #dd8eb2;
+  --cat-mint: #6bc798;
+  --cat-orange: #dd9955;
+  --cat-cyan: #5cbec7;
+  --cat-magenta: #ca69d9;
+  --cat-tan: #bf9c77;
+  --cat-rose: #dd6a9c;
+  --syn-key: #9cb8ff;
+  --syn-string: #a8d8a0;
+  --syn-number: #f0b96d;
+  --syn-keyword: #d9a2f5;
+  --syn-comment: #8f8a80;
+  --syn-fn: #7fd1d1;
+}

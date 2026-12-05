@@ -9,15 +9,21 @@ export type Columns = 'one' | 'two'
 
 /**
  * Holds the controls and the body of the recipe.
+ *
+ * In two columns, the ingredients and the method share the first row of
+ * the grid. A grid row is as tall as its tallest item, so the two cards
+ * always have the same height. Notes and the cook log go below the method.
  * The page itself renders on the server, so this small client shell owns the
  * one piece of state the page needs: how many columns to use.
  */
 export function RecipeLayout({
   ingredients,
-  body,
+  method,
+  after,
 }: {
   ingredients: ReactNode
-  body: ReactNode
+  method: ReactNode
+  after: ReactNode
 }) {
   const [columns, setColumns] = useState<Columns>('two')
 
@@ -34,7 +40,7 @@ export function RecipeLayout({
 
   return (
     <>
-      <div className="no-print my-8 border-y border-line py-4">
+      <div className="card no-print my-8 px-4 py-3">
         <Suspense fallback={null}>
           <ViewControls columns={columns} onColumns={choose} />
         </Suspense>
@@ -44,12 +50,13 @@ export function RecipeLayout({
         data-columns={columns}
         className={
           columns === 'two'
-            ? 'print-single-column grid gap-10 lg:grid-cols-[19rem_1fr] lg:gap-14'
+            ? 'print-single-column grid gap-10 lg:grid-cols-[19rem_1fr] lg:gap-x-10'
             : 'flex flex-col gap-10'
         }
       >
         {ingredients}
-        {body}
+        {method}
+        <div className="lg:col-start-2">{after}</div>
       </div>
     </>
   )

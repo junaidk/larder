@@ -24,13 +24,13 @@ export function EditorPreview({
 }) {
   return (
     <div className="space-y-6">
-      <h2 className="font-serif text-2xl leading-tight font-semibold tracking-tight text-ink">
+      <h2 className="display text-3xl text-ink">
         {title.trim() || 'Untitled'}
       </h2>
 
       {ingredientLines.some((l) => l.trim() !== '') && (
         <section>
-          <h3 className="mb-3 font-sans text-xs font-medium tracking-widest text-ink-faint uppercase">
+          <h3 className="label mb-3">
             Ingredients
           </h3>
           <ul className="space-y-1">
@@ -50,7 +50,7 @@ export function EditorPreview({
               return (
                 <li key={i} className="flex gap-4">
                   <span className="w-8 shrink-0 text-right leading-7">
-                    <span className="inline-block h-1.5 w-1.5 rounded-full bg-ink-dim align-middle" />
+                    <span className="inline-block h-2 w-2 rounded-[2px] border border-line-strong bg-accent align-middle" />
                   </span>
                   <span className="font-serif leading-7 text-ink">
                     {parsed.quantity && (
@@ -73,7 +73,7 @@ export function EditorPreview({
 
       {methodItems.some((s) => s.trim() !== '') && (
         <section>
-          <h3 className="mb-3 font-sans text-xs font-medium tracking-widest text-ink-faint uppercase">
+          <h3 className="label mb-3">
             Method
           </h3>
           <ol className="space-y-3">
@@ -85,7 +85,7 @@ export function EditorPreview({
                   </h4>
                 ) : (
                   <div className="flex gap-4">
-                    <span className="w-8 shrink-0 pt-0.5 text-right font-sans text-xl leading-none font-light tabular-nums text-ink-dim">
+                    <span className="w-8 shrink-0 pt-0.5 text-right font-mono text-lg leading-none font-extrabold tabular-nums text-ink-muted">
                       {item.number}
                     </span>
                     <span className="font-serif leading-relaxed whitespace-pre-wrap text-ink">
@@ -101,7 +101,7 @@ export function EditorPreview({
 
       {notes.trim() !== '' && (
         <section>
-          <h3 className="mb-3 font-sans text-xs font-medium tracking-widest text-ink-faint uppercase">
+          <h3 className="label mb-3">
             Notes
           </h3>
           <Markdown>{notes}</Markdown>

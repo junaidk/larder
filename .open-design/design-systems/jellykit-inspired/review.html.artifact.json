@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "kind": "html",
+  "title": "JellyKit style review",
+  "entry": ".open-design/design-systems/jellykit-inspired/review.html",
+  "renderer": "html",
+  "status": "complete",
+  "exports": [
+    "html",
+    "standalone",
+    "site",
+    "png",
+    "jpeg",
+    "pdf"
+  ],
+  "supportingFiles": [
+    "tokens.css",
+    "sample.html"
+  ],
+  "createdAt": "2026-12-04T20:35:32.241Z",
+  "updatedAt": "2026-12-04T20:35:32.241Z",
+  "designSystemId": "user:jellykit-inspired"
+}

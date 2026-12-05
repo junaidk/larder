@@ -12,3 +12,4 @@ recipes
 deploy
 .superpowers
 *.log
+.open-design
