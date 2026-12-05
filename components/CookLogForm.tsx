@@ -12,12 +12,12 @@ export function CookLogForm({ recipe }: { recipe: RecipeRef }) {
 
   const header = (
     <div className="flex items-center justify-between">
-      <h2 className="text-xl font-medium">Cook log</h2>
+      <h2 className="display text-2xl">Cook log</h2>
       {!open && (
         <button
           type="button"
           onClick={() => setOpen(true)}
-          className="rounded bg-invert-surface px-3 py-1.5 text-sm text-invert-ink hover:bg-invert-surface-hover"
+          className="btn btn-primary"
         >
           I cooked this
         </button>

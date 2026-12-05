@@ -52,7 +52,7 @@ export function LogEntry({
             type="button"
             onClick={() => setEditing(true)}
             aria-label={`Edit the entry for ${entry.date}`}
-            className="px-1 text-ink-faint hover:text-ink"
+            className="rounded px-1 text-ink-muted hover:bg-accent hover:text-accent-on"
           >
             ✎
           </button>

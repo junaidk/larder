@@ -46,7 +46,7 @@ export function MethodSteps({ lead, items }: { lead: ReactNode; items: MethodIte
                   struck ? 'opacity-40' : ''
                 }`}
               >
-                <span className="w-8 shrink-0 pt-0.5 text-right font-sans text-2xl leading-none font-light tabular-nums text-ink-dim">
+                <span className="w-8 shrink-0 pt-0.5 text-right font-mono text-xl leading-none font-extrabold tabular-nums text-ink-muted">
                   {item.number}
                 </span>
                 <span

@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { useEffect, useMemo, useState } from 'react'
 import type { RecipeSummary } from '@/lib/recipe/types'
+import { Select } from '@/components/Select'
 import { Stars } from '@/components/Stars'
 import { collapseAllLabel, isGroupOpen, toggled } from '@/lib/view/collapse'
 
@@ -82,30 +83,32 @@ export function RecipeIndex({ recipes }: { recipes: RecipeSummary[] }) {
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Search title or ingredient"
           aria-label="Search recipes"
-          className="min-w-64 flex-1 rounded border border-line-strong bg-surface px-3 py-2"
+          className="field min-w-64 flex-1 px-3 py-2"
         />
-        <select
+        <Select
           value={tag}
-          onChange={(e) => setTag(e.target.value)}
-          aria-label="Filter by tag"
-          className="rounded border border-line-strong bg-surface px-3 py-2"
-        >
-          <option value="">All tags</option>
-          {tags.map((t) => <option key={t} value={t}>{t}</option>)}
-        </select>
-        <select
-          value={minRating}
-          onChange={(e) => setMinRating(Number(e.target.value))}
-          aria-label="Filter by rating"
-          className="rounded border border-line-strong bg-surface px-3 py-2"
-        >
-          <option value={0}>Any rating</option>
-          {[5, 4, 3, 2, 1].map((n) => <option key={n} value={n}>{n} stars and up</option>)}
-        </select>
+          onChange={setTag}
+          label="Filter by tag"
+          active={tag !== ''}
+          options={[
+            { value: '', label: 'All tags' },
+            ...tags.map((t) => ({ value: t, label: t })),
+          ]}
+        />
+        <Select
+          value={String(minRating)}
+          onChange={(v) => setMinRating(Number(v))}
+          label="Filter by rating"
+          active={minRating > 0}
+          options={[
+            { value: '0', label: 'Any rating' },
+            ...[5, 4, 3, 2, 1].map((n) => ({ value: String(n), label: `${n} stars and up` })),
+          ]}
+        />
       </div>
 
       <div className="flex items-center justify-between">
-        <p className="text-sm text-ink-muted">
+        <p className="label">
           {shown.length} of {recipes.length} recipes
         </p>
         <div className="flex items-center gap-2">
@@ -116,21 +119,19 @@ export function RecipeIndex({ recipes }: { recipes: RecipeSummary[] }) {
               const allClosed = collapseAllLabel(names, collapsed, filtering) === 'Expand all'
               remember(allClosed ? [] : names)
             }}
-            className="rounded px-3 py-1 text-sm text-ink-soft hover:text-ink"
+            className="btn btn-sm"
           >
             {collapseAllLabel(grouped.map(([group]) => group), collapsed, filtering)}
           </button>
 
-          <div className="flex rounded bg-raised p-1">
+          <div className="seg">
           {(['grid', 'list'] as const).map((value) => (
             <button
               key={value}
               type="button"
               onClick={() => chooseView(value)}
               aria-pressed={view === value}
-              className={`rounded px-3 py-1 text-sm capitalize ${
-                view === value ? 'bg-surface shadow' : 'text-ink-soft'
-              }`}
+              className="capitalize"
             >
               {value}
             </button>
@@ -148,7 +149,7 @@ export function RecipeIndex({ recipes }: { recipes: RecipeSummary[] }) {
               type="button"
               onClick={() => remember(toggled(collapsed, group))}
               aria-expanded={open}
-              className="flex items-center gap-2 font-sans text-xs font-medium tracking-widest text-ink-faint uppercase hover:text-ink-soft"
+              className="label flex items-center gap-2 hover:text-ink"
             >
               <span
                 aria-hidden
@@ -166,16 +167,16 @@ export function RecipeIndex({ recipes }: { recipes: RecipeSummary[] }) {
                 <li key={`${r.group}/${r.slug}`} className="h-full">
                   <Link
                     href={`/r/${r.group}/${r.slug}`}
-                    className="flex h-full flex-col rounded-lg border border-line bg-surface p-4 hover:border-line-hover"
+                    className="card flex h-full flex-col p-4"
                   >
-                    <h3 className="font-medium">{r.title}</h3>
+                    <h3 className="font-bold">{r.title}</h3>
                     <div className="mt-2 flex items-center justify-between text-sm">
                       <Stars rating={r.latestRating} />
                       <span className="text-ink-muted">{cookedLabel(r.timesCooked)}</span>
                     </div>
                     <p className="mt-auto flex flex-wrap gap-1 pt-2">
                       {r.tags.map((t) => (
-                        <span key={t} className="rounded bg-raised px-2 py-0.5 text-xs text-ink-soft">
+                        <span key={t} className="tag">
                           {t}
                         </span>
                       ))}
@@ -190,14 +191,14 @@ export function RecipeIndex({ recipes }: { recipes: RecipeSummary[] }) {
                 <li key={`${r.group}/${r.slug}`}>
                   <Link
                     href={`/r/${r.group}/${r.slug}`}
-                    className="flex flex-col gap-2 rounded-lg border border-line bg-surface px-4 py-3 hover:border-line-hover sm:flex-row sm:items-center sm:gap-4"
+                    className="card flex flex-col gap-2 px-4 py-3 sm:flex-row sm:items-center sm:gap-4"
                   >
-                    <h3 className="font-medium sm:w-80 sm:shrink-0 sm:truncate" title={r.title}>
+                    <h3 className="font-bold sm:w-80 sm:shrink-0 sm:truncate" title={r.title}>
                       {r.title}
                     </h3>
                     <p className="flex flex-1 flex-wrap gap-1">
                       {r.tags.map((t) => (
-                        <span key={t} className="rounded bg-raised px-2 py-0.5 text-xs text-ink-soft">
+                        <span key={t} className="tag">
                           {t}
                         </span>
                       ))}
@@ -218,7 +219,7 @@ export function RecipeIndex({ recipes }: { recipes: RecipeSummary[] }) {
       })}
 
       {shown.length === 0 && (
-        <p className="rounded border border-dashed border-line-strong p-8 text-center text-ink-muted">
+        <p className="rounded-[10px] border-2 border-dashed border-line-strong p-8 text-center text-ink-muted">
           No recipe matches the filters.
         </p>
       )}

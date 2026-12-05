@@ -18,7 +18,7 @@ export function Markdown({ children }: { children: string }) {
               href={href}
               target="_blank"
               rel="noreferrer"
-              className="text-ink underline decoration-line-strong underline-offset-2 hover:decoration-ink-soft"
+              className="link"
             >
               {children}
             </a>
@@ -35,12 +35,12 @@ export function Markdown({ children }: { children: string }) {
             </h3>
           ),
           blockquote: ({ children }) => (
-            <blockquote className="mb-3 border-l-2 border-line pl-3 text-ink-soft italic last:mb-0">
+            <blockquote className="mb-3 border-l-4 border-accent pl-3 text-ink-soft italic last:mb-0">
               {children}
             </blockquote>
           ),
           code: ({ children }) => (
-            <code className="rounded bg-raised px-1 py-0.5 font-sans text-sm">{children}</code>
+            <code className="rounded-[3px] bg-raised px-1 py-0.5 font-mono text-sm">{children}</code>
           ),
           hr: () => <hr className="my-4 border-line" />,
           table: ({ children }) => (
@@ -49,7 +49,7 @@ export function Markdown({ children }: { children: string }) {
             </div>
           ),
           th: ({ children }) => (
-            <th className="border-b border-line-strong px-2 py-1 text-left font-medium text-ink-soft">
+            <th className="border-b-2 border-line-strong bg-raised px-2 py-1 text-left font-mono text-[11px] font-semibold tracking-widest text-ink-soft uppercase">
               {children}
             </th>
           ),

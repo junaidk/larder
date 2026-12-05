@@ -50,7 +50,7 @@ export function IngredientList({ groups }: { groups: DisplayGroup[] }) {
                     {/* Same width and alignment as a step numeral, so the dot
                         sits where a number sits in the method. */}
                     <span aria-hidden className="flex w-8 shrink-0 justify-end pt-[0.45rem]">
-                      <span className="h-2 w-2 rounded-full bg-ink-dim" />
+                      <span className="h-2.5 w-2.5 rounded-[2px] border-[1.5px] border-line-strong bg-accent" />
                     </span>
                     {p.text ? (
                       // A line the parser could not read has no amount, so it

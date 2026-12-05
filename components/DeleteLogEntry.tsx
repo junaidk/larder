@@ -33,7 +33,7 @@ export function DeleteLogEntry({
         onClick={remove}
         disabled={busy}
         aria-label={`Delete the entry for ${date}`}
-        className="px-1 text-ink-faint hover:text-danger disabled:opacity-50"
+        className="rounded px-1 text-ink-muted hover:bg-danger hover:text-white disabled:opacity-50"
       >
         ×
       </button>

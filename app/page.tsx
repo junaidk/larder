@@ -10,12 +10,12 @@ export default async function Home() {
   return (
     <main className="mx-auto max-w-5xl p-6 sm:p-8">
       <header className="mb-8 flex items-center justify-between">
-        <h1 className="text-2xl font-semibold">Larder</h1>
+        <h1 className="display text-5xl">Larder</h1>
         <div className="flex items-center gap-3">
           <ThemeToggle />
           <Link
             href="/new"
-            className="rounded bg-invert-surface px-4 py-2 text-sm text-invert-ink hover:bg-invert-surface-hover"
+            className="btn btn-primary"
           >
             New recipe
           </Link>

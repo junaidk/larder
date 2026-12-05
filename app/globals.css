@@ -1,11 +1,15 @@
 @import "tailwindcss";
 
+/* The look comes from the JellyKit-inspired design system in
+   .open-design/design-systems/jellykit-inspired. Its tokens.css is not
+   imported: it defines --text-*, --radius-* and --font-*, and those names
+   would replace the Tailwind scale. The values are copied below instead. */
+
 @theme {
-  /* Inter for the controls. Source Serif for anything you read. It is the
-     closest freely licensed face to Charter, which Medium uses. Charter
-     itself ships with macOS, so it comes first when it is there. */
+  /* One family, Inter, for headings, controls and recipe text. */
   --font-sans: var(--font-sans-face), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: Charter, var(--font-serif-face), "Bitstream Charter", Georgia, serif;
+  --font-serif: var(--font-sans-face), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
 }
 
 /* The colours have names, not shades, so a theme is a change of values and not
@@ -13,80 +17,287 @@
    variable below it, which is what lets the attribute switch them while the page
    is open. */
 @theme inline {
-  --color-page: var(--page);
+  --color-page: var(--bg);
   --color-surface: var(--surface);
-  --color-raised: var(--raised);
-  --color-ink: var(--ink);
-  --color-ink-soft: var(--ink-soft);
-  --color-ink-muted: var(--ink-muted);
-  --color-ink-faint: var(--ink-faint);
-  --color-ink-dim: var(--ink-dim);
+  --color-raised: var(--surface-warm);
+  --color-field: var(--field);
+  --color-ink: var(--fg);
+  --color-ink-soft: var(--muted);
+  --color-ink-muted: var(--meta);
+  --color-ink-faint: var(--meta);
+  --color-ink-dim: var(--dim);
   --color-line: var(--line);
-  --color-line-strong: var(--line-strong);
-  --color-line-hover: var(--line-hover);
-  --color-invert-surface: var(--invert-surface);
-  --color-invert-surface-hover: var(--invert-surface-hover);
-  --color-invert-ink: var(--invert-ink);
+  --color-line-strong: var(--border);
+  --color-line-hover: var(--border);
   --color-danger: var(--danger);
   --color-danger-surface: var(--danger-surface);
   --color-accent: var(--accent);
+  --color-accent-on: var(--accent-on);
+  /* Yellow is a fill. Text that needs the accent uses this darker value. */
   --color-accent-text: var(--accent-text);
+  --color-star: var(--star);
 }
 
-/* The light theme holds the values the app had before the dark theme. */
+/* Warm paper and dark ink. */
 [data-theme="light"] {
-  --page: #fafaf9;
-  --surface: #ffffff;
-  --raised: #f5f5f4;
-  --ink: #1c1917;
-  --ink-soft: #57534e;
-  --ink-muted: #78716c;
-  --ink-faint: #a8a29e;
-  --ink-dim: #d6d3d1;
-  --line: #e7e5e4;
-  --line-strong: #d6d3d1;
-  --line-hover: #a8a29e;
-  --invert-surface: #1c1917;
-  --invert-surface-hover: #44403c;
-  --invert-ink: #ffffff;
-  --danger: #b91c1c;
-  --danger-surface: #fef2f2;
-  --accent: #d97706;
-  --accent-text: #b45309;
+  --bg: #eee9df;
+  --surface: #f8f5ee;
+  --surface-warm: #e4ddd0;
+  --field: #faf7f1;
+  --fg: #2b2a27;
+  --muted: #4a463f;
+  --meta: #6b665c;
+  --dim: #8a8478;
+  --border: #111111;
+  --line: #2b2a2724;
+  --shadow-color: #3a3833;
+  --accent: #fadd7c;
+  --accent-on: #2b2a27;
+  --accent-text: #8a5a00;
+  --star: #b07800;
+  --focus: #3554f5;
+  --danger: #d4291b;
+  --danger-surface: #fbe3df;
+  --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%232b2a27' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --chevron-on: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%232b2a27' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  color-scheme: light;
 }
 
-/* The dark theme keeps the warm cast, so the app reads as the same app at night.
-   The page is not pure black: a little warmth stops the text edges shimmering.
-   Every text value clears 4.5:1 against the page, except --ink-dim, which only
-   carries the large step numerals and the unfilled stars and clears 3:1. */
+/* In the dark theme the edge and the shadow are light. Every text value
+   clears 4.5:1 against the page, except --dim, which only carries the
+   unfilled stars and clears 3:1. */
 [data-theme="dark"] {
-  --page: #1c1917;
-  --surface: #262322;
-  --raised: #322e2c;
-  --ink: #e7e5e4;
-  --ink-soft: #bdb7b2;
-  --ink-muted: #a39c96;
-  --ink-faint: #8f8783;
-  --ink-dim: #6e6763;
-  --line: #3a3533;
-  --line-strong: #4a4441;
-  --line-hover: #6e6763;
-  --invert-surface: #e7e5e4;
-  --invert-surface-hover: #d6d3d1;
-  --invert-ink: #1c1917;
-  --danger: #f87171;
+  --bg: #1b1b1a;
+  --surface: #232321;
+  --surface-warm: #2c2c2a;
+  --field: #181817;
+  --fg: #dcd8cf;
+  --muted: #bcb7ac;
+  --meta: #99938a;
+  --dim: #6e6a62;
+  --border: #dcd8cf;
+  --line: #dcd8cf29;
+  --shadow-color: #8f8a80;
+  --accent: #ddc15c;
+  --accent-on: #111111;
+  --accent-text: #ddc15c;
+  --star: #f2c14e;
+  --focus: #8ea2ff;
+  --danger: #ff7a6e;
   --danger-surface: #3a2422;
-  --accent: #f59e0b;
-  --accent-text: #f59e0b;
+  --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23dcd8cf' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --chevron-on: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23111111' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  color-scheme: dark;
+}
+
+:root {
+  --shadow-sm: 2px 2px 0 var(--shadow-color);
+  --shadow: 4px 4px 0 var(--shadow-color);
+  --shadow-lg: 6px 6px 0 var(--shadow-color);
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Blue is for the keyboard focus ring only. */
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+@layer components {
+  /* A page title: heavy, tight capitals. */
+  .display {
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: -0.045em;
+    line-height: 0.92;
+  }
+
+  /* A small uppercase monospace label for sections and counters. */
+  .label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--meta);
+  }
+
+  /* Ink text with a yellow underline. It fills yellow on hover. */
+  .link {
+    color: var(--fg);
+    text-decoration: underline 2px var(--accent);
+    text-underline-offset: 3px;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+    transition: background-color 90ms var(--ease);
+  }
+  .link:hover {
+    background: var(--accent);
+    color: var(--accent-on);
+    text-decoration-color: transparent;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.5rem 1rem;
+    border: 2px solid var(--border);
+    border-radius: 4px;
+    background: var(--surface);
+    color: var(--fg);
+    font-size: 0.875rem;
+    font-weight: 700;
+    line-height: 1.25;
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    transition: transform 90ms var(--ease), box-shadow 90ms var(--ease),
+      background-color 90ms var(--ease);
+  }
+  .btn:hover { background: var(--accent); color: var(--accent-on); }
+  /* A pressed button moves into its shadow. */
+  .btn:active { transform: translate(4px, 4px); box-shadow: none; }
+  .btn:disabled { opacity: 0.5; cursor: default; }
+  .btn:disabled:active { transform: none; box-shadow: var(--shadow); }
+
+  .btn-primary { background: var(--accent); color: var(--accent-on); }
+  .btn-primary:hover { background: color-mix(in oklab, var(--accent), black 8%); }
+
+  .btn-sm {
+    padding: 0.25rem 0.625rem;
+    font-size: 0.8125rem;
+    box-shadow: var(--shadow-sm);
+  }
+  .btn-sm:active { transform: translate(2px, 2px); }
+  .btn-sm:disabled:active { box-shadow: var(--shadow-sm); }
+
+  .btn-danger:hover { background: var(--danger); color: #fff; }
+
+  .card {
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface);
+    box-shadow: var(--shadow);
+  }
+  /* A card that is a link lifts a little on hover. */
+  a.card {
+    transition: transform 90ms var(--ease), box-shadow 90ms var(--ease);
+  }
+  a.card:hover { transform: translate(-2px, -2px); box-shadow: var(--shadow-lg); }
+
+  .field {
+    border: 2px solid var(--border);
+    border-radius: 4px;
+    background: var(--field);
+    color: var(--fg);
+  }
+  .field::placeholder { color: var(--meta); }
+
+  /* A row of choices. The chosen one is yellow. */
+  .seg {
+    display: flex;
+    gap: 2px;
+    padding: 2px;
+    border: 2px solid var(--border);
+    border-radius: 4px;
+    background: var(--surface);
+  }
+  .seg > button {
+    border-radius: 2px;
+    padding: 0.25rem 0.75rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .seg > button:hover { color: var(--fg); background: var(--surface-warm); }
+  .seg > button[aria-pressed="true"] {
+    background: var(--accent);
+    color: var(--accent-on);
+    font-weight: 800;
+  }
+
+  /* A tag on a recipe. */
+  .tag {
+    border: 1.5px solid var(--border);
+    border-radius: 3px;
+    background: var(--surface-warm);
+    padding: 0 0.375rem;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.5;
+    color: var(--fg);
+  }
+}
+
+/* A dropdown in the same style as the other controls. The app draws the
+   open list too, so it has the same border and shadow as a card. */
+.select-button {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  border: 2px solid var(--border);
+  border-radius: 4px;
+  background-color: var(--field);
+  background-image: var(--chevron);
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  background-size: 12px 8px;
+  padding: 0.5rem 2.25rem 0.5rem 0.75rem;
+  color: var(--fg);
+  font-weight: 600;
+  text-align: left;
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  transition: background-color 90ms var(--ease);
+}
+.select-button:hover,
+.select-button[aria-expanded="true"] { background-color: var(--surface-warm); }
+
+/* A filter that is in use is yellow, as a chosen toggle is. */
+.select-button.is-active,
+.select-button.is-active:hover,
+.select-button.is-active[aria-expanded="true"] {
+  background-color: var(--accent);
+  background-image: var(--chevron-on);
+  color: var(--accent-on);
+}
+
+.select-list {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 6px);
+  left: 0;
+  min-width: 100%;
+  max-height: 18rem;
+  overflow-y: auto;
+  padding: 4px;
+  border: 2px solid var(--border);
+  border-radius: 4px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.select-option {
+  border-radius: 2px;
+  padding: 0.375rem 0.625rem;
+  color: var(--fg);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.select-option[data-cursor] { background: var(--surface-warm); }
+.select-option[aria-selected="true"] {
+  background: var(--accent);
+  color: var(--accent-on);
+  font-weight: 700;
 }
 
 /* The ingredients hold their place beside a scrolling method, but only when
-   the page is in two columns and the screen is wide enough for them. */
+   the page is in two columns and the screen is wide enough for them. The
+   card keeps the height of the method card. The list inside it is sticky. */
 @media (min-width: 1024px) {
-  [data-columns="two"] > .recipe-ingredients {
+  [data-columns="two"] > .recipe-ingredients .recipe-ingredients-list {
     position: sticky;
     top: 2rem;
-    align-self: start;
   }
 }
 
@@ -106,6 +317,7 @@
     background: transparent !important;
     color: #000 !important;
     border-color: #999 !important;
+    box-shadow: none !important;
   }
 
   main { max-width: none !important; padding: 0 !important; }

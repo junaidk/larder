@@ -34,7 +34,7 @@ export function DeleteRecipe({ recipe }: { recipe: RecipeRef }) {
       <button
         type="button"
         onClick={() => setAsking(true)}
-        className="text-ink-muted hover:text-danger hover:underline"
+        className="btn btn-sm btn-danger"
       >
         Delete
       </button>
@@ -48,7 +48,7 @@ export function DeleteRecipe({ recipe }: { recipe: RecipeRef }) {
         type="button"
         onClick={remove}
         disabled={busy}
-        className="text-danger hover:underline disabled:opacity-50"
+        className="btn btn-sm btn-danger text-danger"
       >
         {busy ? 'Deleting…' : 'Really delete?'}
       </button>
@@ -56,7 +56,7 @@ export function DeleteRecipe({ recipe }: { recipe: RecipeRef }) {
         type="button"
         onClick={() => setAsking(false)}
         disabled={busy}
-        className="text-ink-muted hover:underline disabled:opacity-50"
+        className="btn btn-sm"
       >
         Cancel
       </button>
